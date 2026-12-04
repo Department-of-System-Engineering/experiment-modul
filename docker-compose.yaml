@@ -16,7 +16,10 @@ services:
       - shared-network # Shared network for inter-module communication
 
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: experiment-modul-backend
     ports:
       - "8000:8000"
     depends_on:

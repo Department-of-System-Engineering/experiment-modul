@@ -5,7 +5,8 @@ from typing import Optional
 from enum import StrEnum
 from sqlalchemy import Column, Text, Integer, DateTime, func
 from sqlalchemy.dialects.postgresql import UUID as SAUUID
-from sqlalchemy import PrimaryKeyConstraint
+from sqlalchemy import ForeignKey, PrimaryKeyConstraint
+from sqlalchemy.orm import relationship
 from src.database import Base
 
 # Enums
@@ -32,7 +33,7 @@ class ExperimentQuestionnaireORM(Base):
         PrimaryKeyConstraint("experiment_id", "questionnaire_id"),
     )
 
-    experiment_id = Column(SAUUID(as_uuid=True), nullable=False)
+    experiment_id = Column(SAUUID(as_uuid=True), ForeignKey("experiments.id"), nullable=False)
     questionnaire_id = Column(Text, nullable=False)
     version = Column(Text, nullable=False)
     occasion = Column(Text, nullable=False)
@@ -51,6 +52,10 @@ class ExperimentORM(Base):
     information_text = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     deleted_at = Column(DateTime(timezone=True), nullable=True)
+
+    questionnaires = relationship("ExperimentQuestionnaireORM", 
+                                  primaryjoin="ExperimentORM.id == ExperimentQuestionnaireORM.experiment_id",
+                                  foreign_keys="ExperimentQuestionnaireORM.experiment_id")
 
 
 # --- Request models (sent by the frontend) ---
