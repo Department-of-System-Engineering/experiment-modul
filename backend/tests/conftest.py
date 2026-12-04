@@ -1,23 +1,27 @@
 import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock
 from fastapi.testclient import TestClient
-from main import app
+from src.main import app
+from src.database import get_db
+
 
 @pytest.fixture
 def mock_db():
     """
-    Mocks the database connection so tests don't need a real PostgreSQL instance.
-    Patches get_db in both experiments and sessions routers.
+    Mocks the database session via FastAPI dependency injection.
+    Overrides get_db so tests don't need a real PostgreSQL instance.
     """
-    with patch("routers.experiments.get_db") as mock_exp, \
-         patch("routers.sessions.get_db") as mock_ses:
-        conn = MagicMock()
-        cursor = MagicMock()
-        conn.cursor.return_value = cursor
-        for mock in [mock_exp, mock_ses]:
-            mock.return_value.__enter__ = MagicMock(return_value=conn)
-            mock.return_value.__exit__ = MagicMock(return_value=False)
-        yield cursor
+    mock_session = MagicMock()
+
+    def override_get_db():
+        yield mock_session
+
+    app.dependency_overrides[get_db] = override_get_db
+
+    yield mock_session
+
+    app.dependency_overrides.clear()
+
 
 @pytest.fixture
 def client():

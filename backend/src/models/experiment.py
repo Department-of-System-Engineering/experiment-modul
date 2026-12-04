@@ -2,10 +2,14 @@ from pydantic import BaseModel, Field
 from uuid import UUID, uuid4
 from datetime import datetime, timezone
 from typing import Optional
-from enum import Enum
+from enum import StrEnum
+from sqlalchemy import Column, Text, Integer, DateTime, func
+from sqlalchemy.dialects.postgresql import UUID as SAUUID
+from sqlalchemy import PrimaryKeyConstraint
+from src.database import Base
 
 # Enums
-class ExperimentOccasion(str, Enum):
+class ExperimentOccasion(StrEnum):
     """
     Defines when a questionnaire is administered during an experiment.
     - pre: before the main task
@@ -15,6 +19,38 @@ class ExperimentOccasion(str, Enum):
     pre = "pre"
     post = "post"
     between_cycles = "between_cycles"
+
+
+# --- ORM models (SQLAlchemy) ---
+class ExperimentQuestionnaireORM(Base):
+    """
+    SQLAlchemy ORM model for the experiment_questionnaires table.
+    Represents a questionnaire linked to an experiment.
+    """
+    __tablename__ = "experiment_questionnaires"
+    __table_args__ = (
+        PrimaryKeyConstraint("experiment_id", "questionnaire_id"),
+    )
+
+    experiment_id = Column(SAUUID(as_uuid=True), nullable=False)
+    questionnaire_id = Column(Text, nullable=False)
+    version = Column(Text, nullable=False)
+    occasion = Column(Text, nullable=False)
+    position = Column(Integer, nullable=False)
+
+class ExperimentORM(Base):
+    """
+    SQLAlchemy ORM model for the experiments table.
+    Represents an experiment (template) with its linked questionnaires.
+    """
+    __tablename__ = "experiments"
+
+    id = Column(SAUUID(as_uuid=True), primary_key=True, default=uuid4)
+    name = Column(Text, nullable=False)
+    ethics_approval_number = Column(Text, nullable=False)
+    information_text = Column(Text, nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    deleted_at = Column(DateTime(timezone=True), nullable=True)
 
 
 # --- Request models (sent by the frontend) ---
@@ -54,6 +90,9 @@ class ExperimentQuestionnaire(BaseModel):
     occasion: ExperimentOccasion
     position: int
 
+    class Config:
+        from_attributes = True
+
 class Experiment(BaseModel):
     """
     Full experiment (template) response model.
@@ -61,10 +100,13 @@ class Experiment(BaseModel):
     - deleted_at is None if the experiment has not been soft deleted
     - questionnaires contains all linked questionnaires in order
     """
-    id: UUID = Field(default_factory=uuid4)
+    id: UUID # = Field(default_factory=uuid4)
     name: str
     ethics_approval_number: str
     information_text: Optional[str] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     deleted_at: Optional[datetime] = None
     questionnaires: list[ExperimentQuestionnaire] = []
+
+    class Config:
+        from_attributes = True
