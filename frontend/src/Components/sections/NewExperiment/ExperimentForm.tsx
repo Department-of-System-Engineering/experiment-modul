@@ -2,7 +2,23 @@ import Label from "../../UI/Tags/Label";
 import TextInput from "../../UI/Inputs/TextInput";
 import { useLanguage } from "../../../context/LanguageContext";
 
-const ExperimentForm = () => {
+type Props = {
+  name: string;
+  ethics: string;
+  information: string;
+  onNameChange: (value: string) => void;
+  onEthicsChange: (value: string) => void;
+  onInformationChange: (value: string) => void;
+};
+
+const ExperimentForm = ({
+  name,
+  ethics,
+  information,
+  onNameChange,
+  onEthicsChange,
+  onInformationChange,
+}: Props) => {
   const { t } = useLanguage();
 
   return (
@@ -16,6 +32,8 @@ const ExperimentForm = () => {
           undefined,
           undefined,
           t("experimentNamePlaceholder"),
+          name,
+          onNameChange,
         )}
       </div>
       <div className="flex flex-col gap-[8px]">
@@ -27,6 +45,8 @@ const ExperimentForm = () => {
           undefined,
           true,
           t("ethicsPlaceholder"),
+          ethics,
+          onEthicsChange,
         )}
         <div className="text-[13px] text-[#5B6470]">{t("required")}</div>
       </div>
@@ -39,6 +59,8 @@ const ExperimentForm = () => {
           5,
           undefined,
           t("informationPlaceholder"),
+          information,
+          onInformationChange,
         )}
       </div>
     </section>

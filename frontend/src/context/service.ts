@@ -59,3 +59,13 @@ export const addResponse = async (
   const res = await api.post(`/sessions/${session_id}/responses`, data);
   return res.data;
 };
+
+export const getSession = async (id: string): Promise<Session> => {
+  const res = await api.get(`/sessions/${id}`);
+  return res.data;
+};
+
+export const completeSession = async (id: string): Promise<Session> => {
+  const res = await api.patch(`/sessions/${id}/complete`);
+  return res.data;
+};

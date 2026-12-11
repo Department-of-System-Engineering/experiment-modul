@@ -18,6 +18,8 @@ from src.models.experiment import ExperimentORM
 
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
+SESSION_NOT_FOUND = "Session not found"
+
 DbSession = Annotated[Session, Depends(get_db)]
 
 
@@ -33,7 +35,29 @@ def get_sessions(db: DbSession):
     rows = db.scalars(
         select(SessionORM).order_by(SessionORM.started_at.desc())
     ).all()
-    return list(rows)
+    result = []
+    for row in rows:
+        session = SessionModel.model_validate(row)
+        if row.experiment:
+            session.experiment_name = row.experiment.name
+        result.append(session)
+    return result
+
+
+@router.get("/{session_id}", response_model=SessionModel, responses={404: {"description": "Session not found"}})
+def get_session_by_id(session_id: UUID, db: DbSession):
+    """
+    Returns a single session by its ID, including the experiment name
+    and all linked questionnaire responses.
+    Raises 404 if the session does not exist.
+    """
+    row = db.scalar(select(SessionORM).where(SessionORM.id == session_id))
+    if not row:
+        raise HTTPException(status_code=404, detail=SESSION_NOT_FOUND)
+    session = SessionModel.model_validate(row)
+    if row.experiment:
+        session.experiment_name = row.experiment.name
+    return session
 
 
 @router.post("/", response_model=SessionModel, status_code=201, responses={404: {"description": "Experiment not found"}})

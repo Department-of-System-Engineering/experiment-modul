@@ -33,6 +33,34 @@ export const translations = {
     startExperiment: "Kísérlet indítása",
     startExperimentDescription:
       "Válassza ki, melyik kísérletet indítja. Csak a nem törölt kísérletek jelennek meg.",
+    pseudonym: "Résztvevő álneve",
+    selectLanguage: "Nyelv",
+    cancel: "Mégse",
+    startSession: "Indítás",
+    steps: "lépések",
+    consent: "Beleegyező nyilatkozat",
+    next: "Tovább",
+    consentDescription:
+      "A mérés előtt papíron aláírta a beleegyező nyilatkozatot. Kérjük, erősítse meg.",
+    consentCheckbox:
+      "Igazolom, hogy a papír alapú beleegyező nyilatkozatot aláírtam.",
+    outOf: "a",
+    thankYou: "Köszönjük a részvételt!",
+    thankYouDescription:
+      "Minden kérdőívet kitöltött. Kérjük, szóljon a kísérletvezetőnek.",
+    questionnaire: "Kérdőív",
+    questionnaireDescription:
+      "A résztvevő ebben a sorrendben tölti ki őket. A lista a Kérdőív-modulból jön.",
+    loading: "Betöltés...",
+    noQuestionnaires: "Nincs hozzáadott kérdőív.",
+    occasion: "Alkalom",
+    addQuestionnaire: "Kérdőív hozzáadása",
+    addQuestionnaire2: "Hozzáadás",
+    selectFromQuestionnaireModule: "Válasszon a Kérdőív-modul listájából…",
+    experimentNote:
+      "Mentés után a kísérlet nem módosítható, csak törölhető. A kérdőívek verziója a mentéskor rögzül.",
+    save: "Mentés",
+    demographics: "Demográfia",
   },
   en: {
     // Admin
@@ -68,6 +96,34 @@ export const translations = {
     startExperiment: "Start experiment",
     startExperimentDescription:
       "Select which experiment to start. Only non-deleted experiments are shown.",
+    pseudonym: "Participant pseudonym",
+    selectLanguage: "Language",
+    cancel: "Cancel",
+    startSession: "Start",
+    steps: "steps",
+    consent: "Consent form",
+    next: "Next",
+    consentDescription:
+      "Before the measurement, you signed the consent form on paper. Please confirm.",
+    consentCheckbox:
+      "I confirm that I have signed the paper-based consent form.",
+    outOf: "of",
+    thankYou: "Thank you for your participation!",
+    thankYouDescription:
+      "You have completed all questionnaires. Please notify the experimenter.",
+    questionnaire: "Questionnaire",
+    questionnaireDescription:
+      "The participant will complete them in this order. The list comes from the Questionnaire module.",
+    loading: "Loading...",
+    noQuestionnaires: "No questionnaires added.",
+    occasion: "Occasion",
+    addQuestionnaire: "Add questionnaire",
+    addQuestionnaire2: "Add",
+    selectFromQuestionnaireModule: "Select from the Questionnaire module list…",
+    experimentNote:
+      "After saving, the experiment cannot be modified, only deleted. The version of the questionnaires is fixed at the time of saving.",
+    save: "Save",
+    demographics: "Demographics",
   },
 };
 

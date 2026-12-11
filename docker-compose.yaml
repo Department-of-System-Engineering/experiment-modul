@@ -21,7 +21,7 @@ services:
       dockerfile: Dockerfile
     container_name: experiment-modul-backend
     ports:
-      - "8000:8000"
+      - "8001:8000"
     depends_on:
       - db # Wait for the database to start before the backend
     networks:

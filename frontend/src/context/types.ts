@@ -1,5 +1,5 @@
 export type ExperimentQuestionnaire = {
-  experiment_id: string;
+  experiment_id?: string;
   questionnaire_id: string;
   version: string;
   occasion: "pre" | "post" | "between_cycles";

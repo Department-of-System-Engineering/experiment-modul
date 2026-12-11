@@ -3,9 +3,10 @@ from uuid import UUID, uuid4
 from datetime import datetime, timezone
 from typing import Optional
 from enum import StrEnum
-from sqlalchemy import Column, PrimaryKeyConstraint, Text, Integer, DateTime, func
+from sqlalchemy import Column, PrimaryKeyConstraint, Text, DateTime, func
 from sqlalchemy.dialects.postgresql import UUID as SAUUID
-from sqlalchemy import text
+from sqlalchemy.orm import relationship
+from sqlalchemy import ForeignKey, text
 from src.database import Base
 
 # Enums
@@ -51,7 +52,8 @@ class SessionORM(Base):
     __tablename__ = "sessions"
 
     id = Column(SAUUID(as_uuid=True), primary_key=True, default=uuid4)
-    experiment_id = Column(SAUUID(as_uuid=True), nullable=False)
+    experiment_id = Column(SAUUID(as_uuid=True), ForeignKey("experiments.id"), nullable=False)
+    experiment = relationship("ExperimentORM", lazy="joined")
     participant_pseudonym = Column(Text, nullable=False)
     language = Column(Text, nullable=False)
     paper_consent_confirmed_at = Column(DateTime(timezone=True), nullable=True)
@@ -61,7 +63,7 @@ class SessionORM(Base):
     ended_at = Column(DateTime(timezone=True), nullable=True)
 
 
-# --- Request models (sent by the frontend) ---
+# --- Request models ---
 class SessionCreate(BaseModel):
     """
     Request model for starting a new session.
@@ -86,7 +88,7 @@ class SessionResponseCreate(BaseModel):
     response_id: str
 
 
-# --- Response models (returned by the backend) ---
+# --- Response models ---
 class SessionResponse(BaseModel):
     """
     Represents a single completed questionnaire response linked to a session.
