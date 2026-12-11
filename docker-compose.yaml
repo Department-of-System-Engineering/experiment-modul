@@ -34,6 +34,18 @@ services:
       POSTGRES_HOST: db # Docker service name, not localhost
       POSTGRES_PORT: 5432
 
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@experiment.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    networks:
+      - shared-network
+
 networks:
   shared-network:
     external: true # Created manually with: docker network create shared-network
