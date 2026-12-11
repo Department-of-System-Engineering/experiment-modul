@@ -33,6 +33,9 @@ const QuestionnaireScreen = () => {
     if (startedRef.current) return;
     startedRef.current = true;
 
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+    let cancelled = false;
+
     void (async () => {
       try {
         const s = await getSession(session_id);
@@ -54,6 +57,8 @@ const QuestionnaireScreen = () => {
           // version: current.version,
         });
 
+        if (cancelled) return;
+
         setDisplayUrl(result.display_url);
 
         await addResponse(session_id, {
@@ -61,7 +66,7 @@ const QuestionnaireScreen = () => {
           response_id: result.response_id,
         });
 
-        pollingRef.current = setInterval(async () => {
+        intervalId = setInterval(async () => {
           const status = await getResponseStatus(result.response_id);
           if (status.status === "completed") {
             clearInterval(pollingRef.current!);
@@ -76,12 +81,15 @@ const QuestionnaireScreen = () => {
           }
         }, POLL_INTERVAL_MS);
       } catch {
-        setError("Hiba történt a kérdőív betöltésekor.");
+        if (!cancelled) setError("Hiba történt a kérdőív betöltésekor.");
       }
     })();
 
     return () => {
+      cancelled = true;
+      if (intervalId) clearInterval(intervalId);
       if (pollingRef.current) clearInterval(pollingRef.current);
+      startedRef.current = false;
     };
   }, [session_id, currentIndex]);
 

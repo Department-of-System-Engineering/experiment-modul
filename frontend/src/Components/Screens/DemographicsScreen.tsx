@@ -30,10 +30,15 @@ const DemographicsScreen = () => {
     if (startedRef.current) return;
     startedRef.current = true;
 
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+    let cancelled = false;
+
     void (async () => {
       try {
         const s = await getSession(session_id);
         const exp = await getExperiment(s.experiment_id);
+
+        if (cancelled) return;
 
         const result = await startDemographics({
           participant_pseudonym: s.participant_pseudonym,
@@ -42,24 +47,35 @@ const DemographicsScreen = () => {
           language: s.language,
         });
 
-        setDisplayUrl(result.display_url);
+        if (cancelled) return;
 
+        setDisplayUrl(result.display_url);
         await updateDemographics(session_id, result.demographics_id);
 
-        pollingRef.current = setInterval(async () => {
+        intervalId = setInterval(async () => {
+          if (cancelled) {
+            clearInterval(intervalId!);
+            return;
+          }
           const status = await getDemographicsStatus(result.demographics_id);
           if (status.status === "completed") {
-            clearInterval(pollingRef.current!);
+            clearInterval(intervalId!);
             void navigate(`/session/${session_id}/questionnaire/0`);
           }
         }, POLL_INTERVAL_MS);
+
+        pollingRef.current = intervalId;
       } catch {
-        setError("Hiba történt a demográfiai adatok betöltésekor.");
+        if (!cancelled)
+          setError("Hiba történt a demográfiai adatok betöltésekor.");
       }
     })();
 
     return () => {
+      cancelled = true;
+      if (intervalId) clearInterval(intervalId);
       if (pollingRef.current) clearInterval(pollingRef.current);
+      startedRef.current = false;
     };
   }, [session_id]);
 
