@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, status
 from typing import Annotated
 from sqlalchemy.orm import Session
 from sqlalchemy import select
@@ -44,7 +44,7 @@ def get_sessions(db: DbSession):
     return result
 
 
-@router.get("/{session_id}", response_model=SessionModel, responses={404: {"description": "Session not found"}})
+@router.get("/{session_id}", response_model=SessionModel, responses={status.HTTP_404_NOT_FOUND: {"description": "Session not found"}})
 def get_session_by_id(session_id: UUID, db: DbSession):
     """
     Returns a single session by its ID, including the experiment name
@@ -53,14 +53,14 @@ def get_session_by_id(session_id: UUID, db: DbSession):
     """
     row = db.scalar(select(SessionORM).where(SessionORM.id == session_id))
     if not row:
-        raise HTTPException(status_code=404, detail=SESSION_NOT_FOUND)
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=SESSION_NOT_FOUND)
     session = SessionModel.model_validate(row)
     if row.experiment:
         session.experiment_name = row.experiment.name
     return session
 
 
-@router.post("/", response_model=SessionModel, status_code=201, responses={404: {"description": "Experiment not found"}})
+@router.post("/", response_model=SessionModel, status_code=status.HTTP_201_CREATED, responses={status.HTTP_404_NOT_FOUND: {"description": "Experiment not found"}})
 def create_session(experiment_id: UUID, data: SessionCreate, db: DbSession):
     """
     Creates a new session (experiment run) for a given experiment.
@@ -74,7 +74,7 @@ def create_session(experiment_id: UUID, data: SessionCreate, db: DbSession):
         .where(ExperimentORM.deleted_at == None)
     )
     if not experiment:
-        raise HTTPException(status_code=404, detail="Experiment not found")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Experiment not found")
 
     session = SessionORM(
         experiment_id=experiment_id,
@@ -87,7 +87,7 @@ def create_session(experiment_id: UUID, data: SessionCreate, db: DbSession):
     return session
 
 
-@router.post("/{session_id}/consent", response_model=SessionModel, responses={404: {"description": "Session not found or consent already confirmed"}})
+@router.post("/{session_id}/consent", response_model=SessionModel, responses={status.HTTP_404_NOT_FOUND: {"description": "Session not found or consent already confirmed"}})
 def confirm_consent(session_id: UUID, db: DbSession):
     """
     Records that the participant has confirmed signing the paper-based consent form.
@@ -100,14 +100,14 @@ def confirm_consent(session_id: UUID, db: DbSession):
         .where(SessionORM.paper_consent_confirmed_at == None)
     )
     if not session:
-        raise HTTPException(status_code=404, detail="Session not found or consent already confirmed")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Session not found or consent already confirmed")
     session.paper_consent_confirmed_at = datetime.now(timezone.utc)
     db.commit()
     db.refresh(session)
     return session
 
 
-@router.post("/{session_id}/demographics", response_model=SessionModel, responses={404: {"description": "Session not found"}})
+@router.post("/{session_id}/demographics", response_model=SessionModel, responses={status.HTTP_404_NOT_FOUND: {"description": "Session not found"}})
 def update_demographics(session_id: UUID, data: SessionUpdateDemographics, db: DbSession):
     """
     Saves the demographics_id received from the Participant module
@@ -116,14 +116,14 @@ def update_demographics(session_id: UUID, data: SessionUpdateDemographics, db: D
     """
     session = db.scalar(select(SessionORM).where(SessionORM.id == session_id))
     if not session:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Session not found")
     session.demographics_id = data.demographics_id
     db.commit()
     db.refresh(session)
     return session
 
 
-@router.post("/{session_id}/responses", response_model=SessionModel, responses={404: {"description": "Session not found or already completed"}})
+@router.post("/{session_id}/responses", response_model=SessionModel, responses={status.HTTP_404_NOT_FOUND: {"description": "Session not found or already completed"}})
 def add_response(session_id: UUID, data: SessionResponseCreate, db: DbSession):
     """
     Records a completed questionnaire response for a session.
@@ -134,10 +134,10 @@ def add_response(session_id: UUID, data: SessionResponseCreate, db: DbSession):
     session = db.scalar(
         select(SessionORM)
         .where(SessionORM.id == session_id)
-        .where(SessionORM.status == SessionStatus.In_progress.value)
+        .where(SessionORM.status == SessionStatus.IN_PROGRESS.value)
     )
     if not session:
-        raise HTTPException(status_code=404, detail="Session not found or already completed")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Session not found or already completed")
 
     db.add(SessionResponseORM(
         session_id=session_id,
@@ -149,7 +149,7 @@ def add_response(session_id: UUID, data: SessionResponseCreate, db: DbSession):
     return session
 
 
-@router.patch("/{session_id}/complete", response_model=SessionModel, responses={404: {"description": "Session not found or already completed"}})
+@router.patch("/{session_id}/complete", response_model=SessionModel, responses={status.HTTP_404_NOT_FOUND: {"description": "Session not found or already completed"}})
 def complete_session(session_id: UUID, db: DbSession):
     """
     Marks a session as completed by setting its status to 'completed'
@@ -159,11 +159,11 @@ def complete_session(session_id: UUID, db: DbSession):
     session = db.scalar(
         select(SessionORM)
         .where(SessionORM.id == session_id)
-        .where(SessionORM.status == SessionStatus.In_progress.value)
+        .where(SessionORM.status == SessionStatus.IN_PROGRESS.value)
     )
     if not session:
-        raise HTTPException(status_code=404, detail="Session not found or already completed")
-    session.status = SessionStatus.Completed.value
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Session not found or already completed")
+    session.status = SessionStatus.COMPLETED.value
     session.ended_at = datetime.now(timezone.utc)
     db.commit()
     db.refresh(session)

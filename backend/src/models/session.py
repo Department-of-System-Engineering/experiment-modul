@@ -25,8 +25,8 @@ class SessionStatus(StrEnum):
     - In_progress: the session has been started but not yet completed
     - Completed: the participant has finished all steps
     """
-    In_progress = "in_progress"
-    Completed = "completed"
+    IN_PROGRESS = "in_progress"
+    COMPLETED = "completed"
 
 
 # --- ORM models (SQLAlchemy) ---
@@ -116,7 +116,7 @@ class Session(BaseModel):
     language: SessionLanguage
     paper_consent_confirmed_at: Optional[datetime] = None
     demographics_id: Optional[str] = None
-    status: SessionStatus = Field(default=SessionStatus.In_progress)
+    status: SessionStatus = Field(default=SessionStatus.IN_PROGRESS)
     started_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     ended_at: Optional[datetime] = None
     responses: list[SessionResponse] = []

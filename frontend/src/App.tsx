@@ -7,7 +7,7 @@ import MainPage from "./Components/Screens/MainPage";
 import Sessions from "./Components/Screens/Sessions";
 import StartExperiment from "./Components/Screens/StartExperiment";
 import { LanguageProvider } from "./context/LanguageContext";
-import Questionnaire from "./Components/Screens/Questionnaire";
+// import Questionnaire from "./Components/Screens/Questionnaire";
 import InformationScreen from "./Components/Screens/InformationScreen";
 import ConsentScreen from "./Components/Screens/ConsentScreen";
 import QuestionnaireScreen from "./Components/Screens/QuestionnaireScreen";
@@ -25,7 +25,7 @@ function App() {
           <Route path="/" element={<MainPage />} />
           <Route path="/admin/new" element={<Experiment />} />
           <Route path="/start/:param" element={<StartExperiment />} />
-          <Route path="/questionnaire" element={<Questionnaire />} />
+          {/* <Route path="/questionnaire" element={<Questionnaire />} /> */}
           <Route
             path="/session/:session_id/info"
             element={<InformationScreen />}

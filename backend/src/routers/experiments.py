@@ -1,5 +1,4 @@
-import os
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, status
 from typing import Annotated
 from sqlalchemy.orm import Session
 from sqlalchemy import select
@@ -33,7 +32,7 @@ def get_experiments(db: DbSession):
     return list(rows)
 
 
-@router.get("/{experiment_id}", response_model=Experiment, responses={404: {"description": "Experiment not found"}})
+@router.get("/{experiment_id}", response_model=Experiment, responses={status.HTTP_404_NOT_FOUND: {"description": "Experiment not found"}})
 def get_experiment_by_id(experiment_id: UUID, db: DbSession):
     """
     Returns a single non-deleted experiment by its UUID, with linked questionnaires.
@@ -45,11 +44,11 @@ def get_experiment_by_id(experiment_id: UUID, db: DbSession):
         .where(ExperimentORM.deleted_at == None)
     )
     if not row:
-        raise HTTPException(status_code=404, detail="Experiment not found")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Experiment not found")
     return row
 
 
-@router.post("/", response_model=Experiment, status_code=201)
+@router.post("/", response_model=Experiment, status_code=status.HTTP_201_CREATED)
 def create_experiment(data: ExperimentCreate, db: DbSession):
     """
     Creates a new experiment (template) with its linked questionnaires.
@@ -78,7 +77,7 @@ def create_experiment(data: ExperimentCreate, db: DbSession):
     return experiment
 
 
-@router.delete("/{experiment_id}", status_code=204, responses={404: {"description": "Experiment not found"}})
+@router.delete("/{experiment_id}", status_code=status.HTTP_204_NO_CONTENT, responses={status.HTTP_404_NOT_FOUND: {"description": "Experiment not found"}})
 def delete_experiment(experiment_id: UUID, db: DbSession):
     """
     Soft deletes an experiment by setting its deleted_at timestamp.
@@ -91,6 +90,6 @@ def delete_experiment(experiment_id: UUID, db: DbSession):
         .where(ExperimentORM.deleted_at == None)
     )
     if not row:
-        raise HTTPException(status_code=404, detail="Experiment not found or already deleted")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Experiment not found or already deleted")
     row.deleted_at = datetime.now(timezone.utc)
     db.commit()

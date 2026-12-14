@@ -6,7 +6,7 @@ import type { Experiment } from "../../context/types";
 import Label from "../UI/Tags/Label";
 import Spinner from "../UI/Spinner";
 
-const StartExperimentForm = () => {
+const StartExperiment = () => {
   const { t } = useLanguage();
   const { param: experimentId } = useParams<{ param: string }>();
   const navigate = useNavigate();
@@ -109,4 +109,4 @@ const StartExperimentForm = () => {
   );
 };
 
-export default StartExperimentForm;
+export default StartExperiment;

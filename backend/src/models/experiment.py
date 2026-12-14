@@ -17,9 +17,9 @@ class ExperimentOccasion(StrEnum):
     - post: after the main task
     - between_cycles: between repeated cycles of the task
     """
-    pre = "pre"
-    post = "post"
-    between_cycles = "between_cycles"
+    PRE = "pre"
+    POST = "post"
+    BETWEEN_CYCLES = "between_cycles"
 
 
 # --- ORM models (SQLAlchemy) ---
