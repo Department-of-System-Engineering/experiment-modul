@@ -36,7 +36,7 @@ app.include_router(experiments.router)
 app.include_router(sessions.router)
 
 @app.get("/health")
-async def health():
+def health():
     """
     Health check endpoint.
     Returns a simple status message to confirm the API is running.

@@ -26,7 +26,7 @@ def get_experiments(db: DbSession):
     """
     rows = db.scalars(
         select(ExperimentORM)
-        .where(ExperimentORM.deleted_at == None)
+        .where(ExperimentORM.deleted_at.is_(None))
         .order_by(ExperimentORM.created_at.desc())
     ).all()
     return list(rows)
@@ -41,7 +41,7 @@ def get_experiment_by_id(experiment_id: UUID, db: DbSession):
     row = db.scalar(
         select(ExperimentORM)
         .where(ExperimentORM.id == experiment_id)
-        .where(ExperimentORM.deleted_at == None)
+        .where(ExperimentORM.deleted_at.is_(None))
     )
     if not row:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Experiment not found")
@@ -87,7 +87,7 @@ def delete_experiment(experiment_id: UUID, db: DbSession):
     row = db.scalar(
         select(ExperimentORM)
         .where(ExperimentORM.id == experiment_id)
-        .where(ExperimentORM.deleted_at == None)
+        .where(ExperimentORM.deleted_at.is_(None))
     )
     if not row:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Experiment not found or already deleted")

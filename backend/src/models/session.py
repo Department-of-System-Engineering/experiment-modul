@@ -1,7 +1,6 @@
 from pydantic import BaseModel, Field
 from uuid import UUID, uuid4
 from datetime import datetime, timezone
-from typing import Optional
 from enum import StrEnum
 from sqlalchemy import Column, PrimaryKeyConstraint, Text, DateTime, func
 from sqlalchemy.dialects.postgresql import UUID as SAUUID
@@ -111,14 +110,14 @@ class Session(BaseModel):
     """
     id: UUID = Field(default_factory=uuid4)
     experiment_id: UUID
-    experiment_name: Optional[str] = None
+    experiment_name: str | None
     participant_pseudonym: str
     language: SessionLanguage
-    paper_consent_confirmed_at: Optional[datetime] = None
-    demographics_id: Optional[str] = None
+    paper_consent_confirmed_at: datetime | None
+    demographics_id: str | None
     status: SessionStatus = Field(default=SessionStatus.IN_PROGRESS)
     started_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-    ended_at: Optional[datetime] = None
+    ended_at: datetime | None
     responses: list[SessionResponse] = []
 
     class Config:
