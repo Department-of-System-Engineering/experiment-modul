@@ -61,6 +61,8 @@ export const translations = {
       "Mentés után a kísérlet nem módosítható, csak törölhető. A kérdőívek verziója a mentéskor rögzül.",
     save: "Mentés",
     demographics: "Demográfia",
+    noCommonLanguage:
+      "A kísérlethez rendelt kérdőívek nem érhetők el közös nyelven.",
   },
   en: {
     // Admin
@@ -124,6 +126,8 @@ export const translations = {
       "After saving, the experiment cannot be modified, only deleted. The version of the questionnaires is fixed at the time of saving.",
     save: "Save",
     demographics: "Demographics",
+    noCommonLanguage:
+      "The questionnaires assigned to this experiment are not available in a common language.",
   },
 };
 

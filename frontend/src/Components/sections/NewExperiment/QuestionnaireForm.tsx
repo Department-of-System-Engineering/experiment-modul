@@ -7,9 +7,10 @@ import AddQuestionnaire from "./AddQuestionnaire";
 type Props = {
   selected: SelectedQuestionnaire[];
   setSelected: React.Dispatch<React.SetStateAction<SelectedQuestionnaire[]>>;
+  onAdd: (questionnaire: SelectedQuestionnaire) => void;
 };
 
-const QuestionnaireForm = ({ selected, setSelected }: Props) => {
+const QuestionnaireForm = ({ selected, setSelected, onAdd }: Props) => {
   const { t } = useLanguage();
 
   return (
@@ -20,12 +21,7 @@ const QuestionnaireForm = ({ selected, setSelected }: Props) => {
       </p>
       <QuestionnaireList selected={selected} setSelected={setSelected} />
       <AddQuestionnaire
-        onAdd={(q) =>
-          setSelected((prev) => [
-            ...prev,
-            { questionnaire: q, occasion: "pre" },
-          ])
-        }
+        onAdd={(q) => onAdd({ questionnaire: q, occasion: "pre" })}
       />
     </section>
   );

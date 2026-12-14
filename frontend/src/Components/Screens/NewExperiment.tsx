@@ -14,9 +14,30 @@ const Experiment = () => {
   const [name, setName] = useState("");
   const [ethics, setEthics] = useState("");
   const [information, setInformation] = useState("");
+  const [languageError, setLanguageError] = useState<string | null>(null);
   const [selected, setSelected] = useState<SelectedQuestionnaire[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleAddQuestionnaire = (questionnaire: SelectedQuestionnaire) => {
+    const newLangs =
+      questionnaire.questionnaire.versions.at(-1)?.languages ?? [];
+    const commonLangs = selected.reduce(
+      (acc, item) =>
+        acc.filter((l) =>
+          (item.questionnaire.versions.at(-1)?.languages ?? []).includes(l),
+        ),
+      newLangs,
+    );
+
+    if (commonLangs.length === 0 && selected.length > 0) {
+      setLanguageError(t("noCommonLanguage"));
+      return;
+    }
+
+    setLanguageError(null);
+    setSelected((prev) => [...prev, questionnaire]);
+  };
 
   const handleSave = async () => {
     if (!name.trim() || !ethics.trim()) {
@@ -65,7 +86,14 @@ const Experiment = () => {
           onEthicsChange={setEthics}
           onInformationChange={setInformation}
         />
-        <QuestionnaireForm selected={selected} setSelected={setSelected} />
+        <QuestionnaireForm
+          selected={selected}
+          setSelected={setSelected}
+          onAdd={handleAddQuestionnaire}
+        />
+        {languageError && (
+          <p className="text-[14px] text-[#B42318]">{languageError}</p>
+        )}
         <div
           role="note"
           className="flex gap-[12px] flex-start px-[16px] py-[14px] border-[1px] border-[solid] border-[#E5C77A] bg-[#FFF8E5] rounded-[10px] text-[#5B6470] text-[14px]"

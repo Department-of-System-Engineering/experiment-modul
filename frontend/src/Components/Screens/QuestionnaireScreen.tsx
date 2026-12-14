@@ -51,7 +51,7 @@ const QuestionnaireScreen = () => {
         const result = await startResponse(current.questionnaire_id, {
           participant_pseudonym: s.participant_pseudonym,
           session_ref: s.id,
-          group_ref: s.experiment_id,
+          group_ref: exp.ethics_approval_number,
           language: s.language,
           occasion: current.occasion,
           // version: current.version,

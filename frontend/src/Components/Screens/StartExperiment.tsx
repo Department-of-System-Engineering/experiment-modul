@@ -2,7 +2,9 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
 import { createSession, getExperiment } from "../../context/service";
+import { getQuestionnaires } from "../../context/questionnaire-api";
 import type { Experiment } from "../../context/types";
+import type { Questionnaire } from "../../context/questionnaire-api";
 import Label from "../UI/Tags/Label";
 import Spinner from "../UI/Spinner";
 
@@ -16,10 +18,36 @@ const StartExperiment = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [experiment, setExperiment] = useState<Experiment | null>(null);
+  const [availableLanguages, setAvailableLanguages] = useState<string[]>([
+    "hu",
+    "en",
+  ]);
 
   useEffect(() => {
     if (!experimentId) return;
-    void getExperiment(experimentId).then(setExperiment);
+    void (async () => {
+      const exp = await getExperiment(experimentId);
+      setExperiment(exp);
+
+      try {
+        const allQuestionnaires = await getQuestionnaires();
+        const langs = exp.questionnaires
+          .map((q) => {
+            const qd = allQuestionnaires.find(
+              (qd) => qd.id === q.questionnaire_id,
+            );
+            return qd?.versions.at(-1)?.languages ?? ["hu", "en"];
+          })
+          .reduce(
+            (acc, langs) => acc.filter((l) => langs.includes(l)),
+            ["hu", "en"],
+          );
+        setAvailableLanguages(langs);
+        if (!langs.includes(language)) setLanguage(langs[0] as "hu" | "en");
+      } catch {
+        // If the questionnaire module is unavailable, the language will remain hu/en
+      }
+    })();
   }, [experimentId]);
 
   const handleSubmit = async (e: React.SyntheticEvent) => {
@@ -81,8 +109,11 @@ const StartExperiment = () => {
                 onChange={(e) => setLanguage(e.target.value as "hu" | "en")}
                 className="min-h-[44px] px-[10px] border-[1px] border-[solid] border-[#C3C9D1] rounded-[8px] [font:inherit] text-[15px] bg-[#FFFFFF]"
               >
-                <option value="hu">hu</option>
-                <option value="en">en</option>
+                {availableLanguages.map((l) => (
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
+                ))}
               </select>
             </div>
             {error && <p className="text-[14px] text-[#B42318]">{error}</p>}
