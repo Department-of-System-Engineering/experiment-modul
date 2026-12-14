@@ -4,7 +4,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { createSession, getExperiment } from "../../context/service";
 import { getQuestionnaires } from "../../context/questionnaire-api";
 import type { Experiment } from "../../context/types";
-import type { Questionnaire } from "../../context/questionnaire-api";
+// import type { Questionnaire } from "../../context/questionnaire-api";
 import Label from "../UI/Tags/Label";
 import Spinner from "../UI/Spinner";
 

@@ -28,6 +28,19 @@ const QuestionnaireScreen = () => {
   const currentIndex = Number.parseInt(index ?? "0", 10);
   const startedRef = useRef(false);
 
+  const renderContent = () => {
+    if (error) return <p className="text-[#B42318]">{error}</p>;
+    if (displayUrl)
+      return (
+        <iframe
+          src={displayUrl}
+          className="flex-1 w-full border-[2px] border-dashed border-[#9AA3AE] rounded-[12px] min-h-[500px]"
+          title="Kérdőív"
+        />
+      );
+    return <Spinner />;
+  };
+
   useEffect(() => {
     if (!session_id) return;
     if (startedRef.current) return;
@@ -123,17 +136,7 @@ const QuestionnaireScreen = () => {
         )}
       </div>
       <main className="max-w-[760px] w-full mx-auto px-[24px] py-[16px] box-border flex flex-col gap-[16px] flex-1">
-        {error ? (
-          <p className="text-[#B42318]">{error}</p>
-        ) : displayUrl ? (
-          <iframe
-            src={displayUrl}
-            className="flex-1 w-full border-[2px] border-dashed border-[#9AA3AE] rounded-[12px] min-h-[500px]"
-            title="Kérdőív"
-          />
-        ) : (
-          <Spinner />
-        )}
+        {renderContent()}
       </main>
     </div>
   );
