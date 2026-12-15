@@ -5,7 +5,7 @@ import {
   getSession,
   updateDemographics,
   getExperiment,
-} from "../../context/service";
+} from "../../context/experiment-api";
 import {
   startDemographics,
   getDemographicsStatus,
@@ -25,6 +25,18 @@ const DemographicsScreen = () => {
   const pollingRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startedRef = useRef(false);
 
+  const renderContent = () => {
+    if (error) return <p className="text-[#B42318]">{error}</p>;
+    if (displayUrl)
+      return (
+        <iframe
+          src={displayUrl}
+          className="flex-1 w-full border-[2px] border-dashed border-[#9AA3AE] rounded-[12px] min-h-[500px]"
+          title={t("demographics")}
+        />
+      );
+    return <Spinner />;
+  };
   useEffect(() => {
     if (!session_id) return;
     if (startedRef.current) return;
@@ -95,17 +107,7 @@ const DemographicsScreen = () => {
         />
       </div>
       <main className="max-w-[760px] w-full mx-auto px-[24px] py-[16px] box-border flex flex-col gap-[16px] flex-1">
-        {error ? (
-          <p className="text-[#B42318]">{error}</p>
-        ) : displayUrl ? (
-          <iframe
-            src={displayUrl}
-            className="flex-1 w-full border-[2px] border-dashed border-[#9AA3AE] rounded-[12px] min-h-[500px]"
-            title="Demográfiai adatok"
-          />
-        ) : (
-          <Spinner />
-        )}
+        {renderContent()}
       </main>
     </div>
   );

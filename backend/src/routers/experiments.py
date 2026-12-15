@@ -17,8 +17,8 @@ router = APIRouter(prefix="/experiments", tags=["experiments"])
 DbSession = Annotated[Session, Depends(get_db)]
 
 
-@router.get("/", response_model=list[Experiment])
-def get_experiments(db: DbSession):
+@router.get("/")
+def get_experiments(db: DbSession) -> list[Experiment]:
     """
     Returns all non-deleted experiments (templates) with their linked questionnaires.
     Deleted experiments (soft deleted) are excluded via deleted_at IS NULL.
@@ -32,8 +32,8 @@ def get_experiments(db: DbSession):
     return list(rows)
 
 
-@router.get("/{experiment_id}", response_model=Experiment, responses={status.HTTP_404_NOT_FOUND: {"description": "Experiment not found"}})
-def get_experiment_by_id(experiment_id: UUID, db: DbSession):
+@router.get("/{experiment_id}", responses={status.HTTP_404_NOT_FOUND: {"description": "Experiment not found"}})
+def get_experiment_by_id(experiment_id: UUID, db: DbSession) -> Experiment:
     """
     Returns a single non-deleted experiment by its UUID, with linked questionnaires.
     Raises 404 if the experiment does not exist or has been soft deleted.
@@ -48,8 +48,8 @@ def get_experiment_by_id(experiment_id: UUID, db: DbSession):
     return row
 
 
-@router.post("/", response_model=Experiment, status_code=status.HTTP_201_CREATED)
-def create_experiment(data: ExperimentCreate, db: DbSession):
+@router.post("/", status_code=status.HTTP_201_CREATED)
+def create_experiment(data: ExperimentCreate, db: DbSession) -> Experiment:
     """
     Creates a new experiment (template) with its linked questionnaires.
     Once saved, the experiment cannot be modified — only soft deleted.
@@ -78,7 +78,7 @@ def create_experiment(data: ExperimentCreate, db: DbSession):
 
 
 @router.delete("/{experiment_id}", status_code=status.HTTP_204_NO_CONTENT, responses={status.HTTP_404_NOT_FOUND: {"description": "Experiment not found"}})
-def delete_experiment(experiment_id: UUID, db: DbSession):
+def delete_experiment(experiment_id: UUID, db: DbSession) -> None:
     """
     Soft deletes an experiment by setting its deleted_at timestamp.
     The experiment data and its completed runs are preserved in the database.

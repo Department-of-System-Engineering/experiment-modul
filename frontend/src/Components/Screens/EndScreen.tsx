@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
-import { completeSession } from "../../context/service";
+import { completeSession } from "../../context/experiment-api";
 
 const EndScreen = () => {
   const { session_id } = useParams<{ session_id: string }>();

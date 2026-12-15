@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
-import { getSession, getExperiment } from "../../context/service";
+import { getSession, getExperiment } from "../../context/experiment-api";
 import type { Experiment } from "../../context/types";
 import StepIndicator from "../UI/StepIndicator";
 import Spinner from "../UI/Spinner";

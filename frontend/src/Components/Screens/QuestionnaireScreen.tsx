@@ -1,7 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
-import { getSession, addResponse, getExperiment } from "../../context/service";
+import {
+  getSession,
+  addResponse,
+  getExperiment,
+} from "../../context/experiment-api";
 import {
   startResponse,
   getResponseStatus,
@@ -35,7 +39,7 @@ const QuestionnaireScreen = () => {
         <iframe
           src={displayUrl}
           className="flex-1 w-full border-[2px] border-dashed border-[#9AA3AE] rounded-[12px] min-h-[500px]"
-          title="Kérdőív"
+          title={t("questionnaire")}
         />
       );
     return <Spinner />;

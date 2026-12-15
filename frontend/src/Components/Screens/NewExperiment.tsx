@@ -4,8 +4,8 @@ import H1 from "../UI/Tags/H1";
 import ExperimentForm from "../sections/NewExperiment/ExperimentForm";
 import { useLanguage } from "../../context/LanguageContext";
 import QuestionnaireForm from "../sections/NewExperiment/QuestionnaireForm";
-import { createExperiment } from "../../context/service";
-import type { SelectedQuestionnaire } from "../../context/experimentTypes";
+import { createExperiment } from "../../context/experiment-api";
+import type { SelectedQuestionnaire } from "../../context/types";
 
 const Experiment = () => {
   const { t } = useLanguage();
@@ -24,7 +24,7 @@ const Experiment = () => {
       questionnaire.questionnaire.versions.at(-1)?.languages ?? [];
     const commonLangs = selected.reduce(
       (acc, item) =>
-        acc.filter((l) =>
+        acc.filter((l: string) =>
           (item.questionnaire.versions.at(-1)?.languages ?? []).includes(l),
         ),
       newLangs,

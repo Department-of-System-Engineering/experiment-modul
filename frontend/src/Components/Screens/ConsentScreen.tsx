@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
-import { confirmConsent } from "../../context/service";
+import { confirmConsent } from "../../context/experiment-api";
 import StepIndicator from "../UI/StepIndicator";
 import Spinner from "../UI/Spinner";
 

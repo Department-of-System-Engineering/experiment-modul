@@ -1,5 +1,10 @@
 import axios from "axios";
 import { getConfig } from "./config";
+import type {
+  StartResponseResult,
+  ResponseStatus,
+  Questionnaire,
+} from "./types";
 
 const questionnaireApi = () => {
   const { base_url, api_key } = getConfig().questionnaire_module;
@@ -7,19 +12,6 @@ const questionnaireApi = () => {
     baseURL: base_url,
     headers: { "X-API-Key": api_key },
   });
-};
-
-export type StartResponseResult = {
-  response_id: string;
-  status: string;
-  display_url: string;
-};
-
-export type ResponseStatus = {
-  response_id: string;
-  status: "in_progress" | "completed" | "aborted";
-  started_at: string;
-  ended_at: string | null;
 };
 
 export const startResponse = async (
@@ -45,17 +37,6 @@ export const getResponseStatus = async (
 ): Promise<ResponseStatus> => {
   const res = await questionnaireApi().get(`/responses/${response_id}`);
   return res.data;
-};
-
-export type QuestionnaireVersion = {
-  version: string;
-  languages: string[];
-};
-
-export type Questionnaire = {
-  id: string;
-  name: Record<string, string>;
-  versions: QuestionnaireVersion[];
 };
 
 export const getQuestionnaires = async (): Promise<Questionnaire[]> => {

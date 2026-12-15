@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getExperiments } from "../../../context/service";
+import { getExperiments } from "../../../context/experiment-api";
 import ExperimentTableElement from "./ExperimentTableElement";
 import type { Experiment } from "../../../context/types";
 import { useLanguage } from "../../../context/LanguageContext";

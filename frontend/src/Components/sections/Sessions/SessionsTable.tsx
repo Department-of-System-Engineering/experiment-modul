@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import type { Session } from "../../../context/types";
-import { getSessions } from "../../../context/service";
+import { getSessions } from "../../../context/experiment-api";
 import SessionTableElement from "./SessionTableElement";
 import { useLanguage } from "../../../context/LanguageContext";
 

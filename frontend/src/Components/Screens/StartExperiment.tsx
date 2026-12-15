@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
-import { createSession, getExperiment } from "../../context/service";
+import { createSession, getExperiment } from "../../context/experiment-api";
 import { getQuestionnaires } from "../../context/questionnaire-api";
 import type { Experiment } from "../../context/types";
 // import type { Questionnaire } from "../../context/questionnaire-api";

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "../../../context/LanguageContext";
 import { getQuestionnaires } from "../../../context/questionnaire-api";
-import type { Questionnaire } from "../../../context/questionnaire-api";
+import type { Questionnaire } from "../../../context/types";
 
 type Props = {
   onAdd: (questionnaire: Questionnaire) => void;

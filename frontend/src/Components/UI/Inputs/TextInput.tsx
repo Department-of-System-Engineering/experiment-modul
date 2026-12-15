@@ -1,15 +1,26 @@
 import { useState } from "react";
 
-const TextInput = (
-  regularInput: boolean,
-  id: string,
-  type: string | undefined,
-  row: number | undefined,
-  required: boolean | undefined,
-  placeholder: string,
-  value?: string,
-  onChange?: (value: string) => void,
-) => {
+export interface TextInputProps {
+  regularInput: boolean;
+  id: string;
+  type?: string;
+  row?: number;
+  required?: boolean;
+  placeholder: string;
+  value?: string;
+  onChange?: (value: string) => void;
+}
+
+const TextInput = ({
+  regularInput,
+  id,
+  type,
+  row,
+  required,
+  placeholder,
+  value,
+  onChange,
+}: TextInputProps) => {
   const [internal, setInternal] = useState<string>("");
   const controlled = value !== undefined && onChange !== undefined;
 

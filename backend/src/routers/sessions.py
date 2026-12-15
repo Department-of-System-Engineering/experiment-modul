@@ -23,8 +23,8 @@ SESSION_NOT_FOUND = "Session not found"
 DbSession = Annotated[Session, Depends(get_db)]
 
 
-@router.get("/", response_model=list[SessionModel])
-def get_sessions(db: DbSession):
+@router.get("/")
+def get_sessions(db: DbSession) -> list[SessionModel]:
     """
     Returns all sessions (both in_progress and completed),
     including the experiment name (joined from the experiments table)
@@ -44,8 +44,8 @@ def get_sessions(db: DbSession):
     return result
 
 
-@router.get("/{session_id}", response_model=SessionModel, responses={status.HTTP_404_NOT_FOUND: {"description": SESSION_NOT_FOUND}})
-def get_session_by_id(session_id: UUID, db: DbSession):
+@router.get("/{session_id}", responses={status.HTTP_404_NOT_FOUND: {"description": SESSION_NOT_FOUND}})
+def get_session_by_id(session_id: UUID, db: DbSession) -> SessionModel:
     """
     Returns a single session by its ID, including the experiment name
     and all linked questionnaire responses.
@@ -60,8 +60,8 @@ def get_session_by_id(session_id: UUID, db: DbSession):
     return session
 
 
-@router.post("/", response_model=SessionModel, status_code=status.HTTP_201_CREATED, responses={status.HTTP_404_NOT_FOUND: {"description": "Experiment not found"}})
-def create_session(experiment_id: UUID, data: SessionCreate, db: DbSession):
+@router.post("/", status_code=status.HTTP_201_CREATED, responses={status.HTTP_404_NOT_FOUND: {"description": "Experiment not found"}})
+def create_session(experiment_id: UUID, data: SessionCreate, db: DbSession) -> SessionModel:
     """
     Creates a new session (experiment run) for a given experiment.
     The experiment_id is passed as a query parameter.
@@ -87,8 +87,8 @@ def create_session(experiment_id: UUID, data: SessionCreate, db: DbSession):
     return session
 
 
-@router.post("/{session_id}/consent", response_model=SessionModel, responses={status.HTTP_404_NOT_FOUND: {"description": f"{SESSION_NOT_FOUND} or consent already confirmed"}})
-def confirm_consent(session_id: UUID, db: DbSession):
+@router.post("/{session_id}/consent", responses={status.HTTP_404_NOT_FOUND: {"description": f"{SESSION_NOT_FOUND} or consent already confirmed"}})
+def confirm_consent(session_id: UUID, db: DbSession) -> SessionModel:
     """
     Records that the participant has confirmed signing the paper-based consent form.
     Sets paper_consent_confirmed_at to the current timestamp.
@@ -107,8 +107,8 @@ def confirm_consent(session_id: UUID, db: DbSession):
     return session
 
 
-@router.post("/{session_id}/demographics", response_model=SessionModel, responses={status.HTTP_404_NOT_FOUND: {"description": SESSION_NOT_FOUND}})
-def update_demographics(session_id: UUID, data: SessionUpdateDemographics, db: DbSession):
+@router.post("/{session_id}/demographics", responses={status.HTTP_404_NOT_FOUND: {"description": SESSION_NOT_FOUND}})
+def update_demographics(session_id: UUID, data: SessionUpdateDemographics, db: DbSession) -> SessionModel:
     """
     Saves the demographics_id received from the Participant module
     after the participant completes the demographic form.
@@ -123,8 +123,8 @@ def update_demographics(session_id: UUID, data: SessionUpdateDemographics, db: D
     return session
 
 
-@router.post("/{session_id}/responses", response_model=SessionModel, responses={status.HTTP_404_NOT_FOUND: {"description": f"{SESSION_NOT_FOUND} or already completed"}})
-def add_response(session_id: UUID, data: SessionResponseCreate, db: DbSession):
+@router.post("/{session_id}/responses", responses={status.HTTP_404_NOT_FOUND: {"description": f"{SESSION_NOT_FOUND} or already completed"}})
+def add_response(session_id: UUID, data: SessionResponseCreate, db: DbSession) -> SessionModel:
     """
     Records a completed questionnaire response for a session.
     The response_id is received from the Questionnaire Module.
@@ -149,8 +149,8 @@ def add_response(session_id: UUID, data: SessionResponseCreate, db: DbSession):
     return session
 
 
-@router.patch("/{session_id}/complete", response_model=SessionModel, responses={status.HTTP_404_NOT_FOUND: {"description": f"{SESSION_NOT_FOUND} or already completed"}})
-def complete_session(session_id: UUID, db: DbSession):
+@router.patch("/{session_id}/complete", responses={status.HTTP_404_NOT_FOUND: {"description": f"{SESSION_NOT_FOUND} or already completed"}})
+def complete_session(session_id: UUID, db: DbSession) -> SessionModel:
     """
     Marks a session as completed by setting its status to 'completed'
     and recording the end timestamp.

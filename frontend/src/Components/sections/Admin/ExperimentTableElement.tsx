@@ -1,5 +1,5 @@
 import type { Experiment } from "../../../context/types";
-import { deleteExperiment } from "../../../context/service";
+import { deleteExperiment } from "../../../context/experiment-api";
 import { useLanguage } from "../../../context/LanguageContext";
 
 interface Props {

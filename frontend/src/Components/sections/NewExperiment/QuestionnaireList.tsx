@@ -1,5 +1,5 @@
 import { useLanguage } from "../../../context/LanguageContext";
-import type { SelectedQuestionnaire } from "../../../context/experimentTypes";
+import type { SelectedQuestionnaire } from "../../../context/types";
 import QuestionnaireListElement from "./QuestionnaireListElement";
 
 type Props = {

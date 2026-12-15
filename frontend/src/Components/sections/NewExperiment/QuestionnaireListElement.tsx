@@ -1,11 +1,13 @@
 import { useLanguage } from "../../../context/LanguageContext";
-import type { Questionnaire } from "../../../context/questionnaire-api";
+import type { Questionnaire } from "../../../context/types";
+
+type QuestionnaireOccasion = "pre" | "post" | "between_cycles";
 
 interface Props {
   questionnaire: Questionnaire;
   position: number;
-  occasion: "pre" | "post" | "between_cycles";
-  onOccasionChange: (occasion: "pre" | "post" | "between_cycles") => void;
+  occasion: QuestionnaireOccasion;
+  onOccasionChange: (occasion: QuestionnaireOccasion) => void;
   onMoveUp: () => void;
   onMoveDown: () => void;
   onRemove: () => void;

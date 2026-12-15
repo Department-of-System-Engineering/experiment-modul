@@ -1,4 +1,4 @@
-import type { SelectedQuestionnaire } from "../../../context/experimentTypes";
+import type { SelectedQuestionnaire } from "../../../context/types";
 import { useLanguage } from "../../../context/LanguageContext";
 import H2 from "../../UI/Tags/H2";
 import QuestionnaireList from "./QuestionnaireList";

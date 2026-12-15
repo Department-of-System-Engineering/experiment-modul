@@ -25,43 +25,38 @@ const ExperimentForm = ({
     <section className="bg-[#FFFFFF] border-[1px] border-[solid] border-[#D9DDE3] rounded-[12px] p-[24px] flex flex-col gap-[20px]">
       <div className="flex flex-col gap-[8px]">
         {Label("name", t("experimentName"))}
-        {TextInput(
-          true,
-          "name",
-          "text",
-          undefined,
-          undefined,
-          t("experimentNamePlaceholder"),
-          name,
-          onNameChange,
-        )}
+        {TextInput({
+          regularInput: true,
+          id: "name",
+          type: "text",
+          placeholder: t("experimentNamePlaceholder"),
+          value: name,
+          onChange: onNameChange,
+        })}
       </div>
       <div className="flex flex-col gap-[8px]">
         {Label("ethics", t("ethicsNumber"))}
-        {TextInput(
-          true,
-          "ethics",
-          "text",
-          undefined,
-          true,
-          t("ethicsPlaceholder"),
-          ethics,
-          onEthicsChange,
-        )}
+        {TextInput({
+          regularInput: true,
+          id: "ethics",
+          type: "text",
+          required: true,
+          placeholder: t("ethicsPlaceholder"),
+          value: ethics,
+          onChange: onEthicsChange,
+        })}
         <div className="text-[13px] text-[#5B6470]">{t("required")}</div>
       </div>
       <div className="flex flex-col gap-[8px]">
         {Label("info", t("information"))}
-        {TextInput(
-          false,
-          "info",
-          undefined,
-          5,
-          undefined,
-          t("informationPlaceholder"),
-          information,
-          onInformationChange,
-        )}
+        {TextInput({
+          regularInput: false,
+          id: "info",
+          row: 5,
+          placeholder: t("informationPlaceholder"),
+          value: information,
+          onChange: onInformationChange,
+        })}
       </div>
     </section>
   );

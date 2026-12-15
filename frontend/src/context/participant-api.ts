@@ -1,5 +1,6 @@
 import axios from "axios";
 import { getConfig } from "./config";
+import type { StartDemographicsResult, DemographicsStatus } from "./types";
 
 const participantApi = () => {
   const { base_url, api_key } = getConfig().participant_module;
@@ -7,17 +8,6 @@ const participantApi = () => {
     baseURL: base_url,
     headers: { "X-API-Key": api_key },
   });
-};
-
-export type StartDemographicsResult = {
-  demographics_id: string;
-  status: string;
-  display_url: string;
-};
-
-export type DemographicsStatus = {
-  demographics_id: string;
-  status: "in_progress" | "completed";
 };
 
 export const startDemographics = async (data: {
