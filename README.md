@@ -12,7 +12,9 @@ The control module for managing experiments and participant sessions. Part of a 
 
 ## Configuration
 
-Create a `.env` file based on the example below:
+### Backend
+
+Create a `.env` file in `backend/src/` based on the example below:
 
 ```env
 DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/experiment_modul
@@ -22,13 +24,31 @@ DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/experiment_modul
 | -------------- | ---------------------------- | ------------------------------------------------------------------ |
 | `DATABASE_URL` | PostgreSQL connection string | `postgresql+psycopg2://postgres:postgres@db:5432/experiment_modul` |
 
+### Frontend
+
+Create a `frontend/public/config.json` file:
+
+```json
+{
+  "questionnaire_module": {
+    "base_url": "http://localhost:8000",
+    "api_key": "<your-api-key>"
+  },
+  "participant_module": {
+    "base_url": "http://localhost:8090",
+    "api_key": "<your-api-key>"
+  }
+}
+```
+
 ## Getting started
 
 ### Prerequisites
 
 - Docker
 - Docker Compose
-- A running `shared-network` Docker network (shared with the Participant module)
+- Node.js
+- A running `shared-network` Docker network (shared with the Participant and Questionnaire modules)
 
 ```bash
 docker network create shared-network
@@ -40,9 +60,18 @@ docker network create shared-network
 docker compose up --build
 ```
 
-- API: `http://localhost:8000`
-- API documentation: `http://localhost:8000/docs`
-- Frontend: `http://localhost:5173` (development)
+The backend is available at `http://localhost:8001`.
+
+### Start the frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+- Frontend: `http://localhost:5173`
+- API documentation: `http://localhost:8001/docs`
 
 ### Run tests
 
@@ -67,6 +96,7 @@ python -m pytest tests/ -v
 | Method  | Path                          | Description                     |
 | ------- | ----------------------------- | ------------------------------- |
 | `GET`   | `/sessions`                   | List all sessions               |
+| `GET`   | `/sessions/{id}`              | Get a session by ID             |
 | `POST`  | `/sessions`                   | Start a new session             |
 | `POST`  | `/sessions/{id}/consent`      | Confirm paper consent           |
 | `POST`  | `/sessions/{id}/demographics` | Save demographics ID            |
@@ -76,6 +106,4 @@ python -m pytest tests/ -v
 
 ## Notes
 
-- The Questionnaire module integration is not yet implemented
-- The participant-facing screens are not yet implemented
-- This module communicates with the Participant module via the shared Docker network
+- The questionnaire fill-in interface (`/r/{id}`) is not yet implemented in the Questionnaire module
