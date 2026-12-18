@@ -1,14 +1,19 @@
-import type { Experiment } from "../../../context/types";
+import type { Experiment, Questionnaire } from "../../../context/types";
 import { deleteExperiment } from "../../../context/experiment-api";
 import { useLanguage } from "../../../context/LanguageContext";
 
 interface Props {
   experiment: Experiment;
+  questionnaires: Questionnaire[];
   onDelete: (id: string) => void;
 }
 
-const ExperimentTableElement = ({ experiment, onDelete }: Props) => {
-  const { t } = useLanguage();
+const ExperimentTableElement = ({
+  experiment,
+  questionnaires,
+  onDelete,
+}: Props) => {
+  const { t, language } = useLanguage();
 
   const softDelete = () => {
     deleteExperiment(experiment.id)
@@ -25,12 +30,19 @@ const ExperimentTableElement = ({ experiment, onDelete }: Props) => {
         {experiment.ethics_approval_number}
       </td>
       <td className="p-[16px_20px] text-[#3D4550] border-t-[1px_solid_#E3E6EA]">
-        {experiment.questionnaires.map((questionnaire, index) => (
-          <span key={questionnaire.questionnaire_id}>
-            {index + 1}. {questionnaire.occasion}-task questionnaire
-            <br />
-          </span>
-        ))}
+        {experiment.questionnaires.map((q, index) => {
+          const found = questionnaires.find(
+            (qd) => qd.id === q.questionnaire_id,
+          );
+          const name =
+            found?.name[language] ?? found?.name["en"] ?? q.questionnaire_id;
+          return (
+            <span key={q.questionnaire_id}>
+              {index + 1}. {name}
+              <br />
+            </span>
+          );
+        })}
       </td>
       <td className="p-[16px_20px] text-[#3D4550] border-t-[1px_solid_#E3E6EA]">
         {new Date(experiment.created_at).toLocaleDateString("hu-HU")}

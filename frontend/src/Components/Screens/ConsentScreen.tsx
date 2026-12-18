@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
 import { confirmConsent } from "../../context/experiment-api";
 import StepIndicator from "../UI/StepIndicator";
@@ -9,9 +9,18 @@ const ConsentScreen = () => {
   const { session_id } = useParams<{ session_id: string }>();
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const location = useLocation();
+  const { setLanguage } = useLanguage();
 
   const [checked, setChecked] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const state = location.state as { language: "hu" | "en" };
+    if (state.language) {
+      setLanguage(state.language);
+    }
+  }, [location.state, setLanguage]);
 
   const handleNext = async () => {
     if (!session_id || !checked) return;

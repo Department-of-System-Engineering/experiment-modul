@@ -1,12 +1,20 @@
 import { useState, useEffect } from "react";
 import { getExperiments } from "../../../context/experiment-api";
+import { getQuestionnaires } from "../../../context/questionnaire-api";
 import ExperimentTableElement from "./ExperimentTableElement";
-import type { Experiment } from "../../../context/types";
+import type { Experiment, Questionnaire } from "../../../context/types";
 import { useLanguage } from "../../../context/LanguageContext";
 
 const ExperimentTable = () => {
-  const [data, setData] = useState<Experiment[]>([]);
   const { t } = useLanguage();
+  const [data, setData] = useState<Experiment[]>([]);
+  const [questionnaires, setQuestionnaires] = useState<Questionnaire[]>([]);
+
+  useEffect(() => {
+    void getQuestionnaires()
+      .then(setQuestionnaires)
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     getExperiments()
@@ -40,6 +48,7 @@ const ExperimentTable = () => {
           <ExperimentTableElement
             key={experiment.id}
             experiment={experiment}
+            questionnaires={questionnaires}
             onDelete={(id) =>
               setData((prev) => prev.filter((e) => e.id !== id))
             }

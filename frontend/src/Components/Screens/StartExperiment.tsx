@@ -60,7 +60,9 @@ const StartExperiment = () => {
         participant_pseudonym: pseudonym.trim(),
         language,
       });
-      void navigate(`/session/${session.id}/info`);
+      void navigate(`/session/${session.id}/info`, {
+        state: { language: language },
+      });
     } catch {
       setError("Hiba történt az indítás során.");
     } finally {
