@@ -63,6 +63,14 @@ export const translations = {
     demographics: "Demográfia",
     noCommonLanguage:
       "A kísérlethez rendelt kérdőívek nem érhetők el közös nyelven.",
+    search: "Keresés",
+    searchPlaceholder: "Kísérlet vagy résztvevő neve...",
+    all: "Összes",
+    startFrom: "Kezdéstől",
+    startTo: "Kezdésig",
+    reset: "Visszaállítás",
+    apply: "Alkalmaz",
+    noResults: "Nincs találat.",
   },
   en: {
     // Admin
@@ -128,6 +136,14 @@ export const translations = {
     demographics: "Demographics",
     noCommonLanguage:
       "The questionnaires assigned to this experiment are not available in a common language.",
+    search: "Search",
+    searchPlaceholder: "Experiment or participant name...",
+    all: "All",
+    startFrom: "Start from",
+    startTo: "Start to",
+    reset: "Reset",
+    apply: "Apply",
+    noResults: "No results found.",
   },
 };
 

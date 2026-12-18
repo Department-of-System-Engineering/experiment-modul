@@ -3,12 +3,17 @@ import type { Session } from "../../../context/types";
 import { getSessions } from "../../../context/experiment-api";
 import SessionTableElement from "./SessionTableElement";
 import { useLanguage } from "../../../context/LanguageContext";
+import type { SessionFilter } from "../../Screens/Sessions";
+
+interface Props {
+  filter: SessionFilter;
+}
 
 const PAGE_SIZE = 10;
 
-const SessionTable = () => {
+const SessionTable = ({ filter }: Props) => {
   const [sessions, setSessions] = useState<Session[]>([]);
-  const [page, setPage] = useState<number>(0);
+  const [page, setPage] = useState(0);
   const { t } = useLanguage();
 
   useEffect(() => {
@@ -17,8 +22,30 @@ const SessionTable = () => {
       .catch((err) => console.log(`Error: ${err.message}`));
   }, []);
 
-  const totalPages = Math.ceil(sessions.length / PAGE_SIZE);
-  const paginated = sessions.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  // Visszaállítja az első oldalra ha változik a filter
+  useEffect(() => {
+    setPage(0);
+  }, [filter]);
+
+  const filtered = sessions.filter((s) => {
+    if (filter.language && s.language !== filter.language) return false;
+    if (filter.status && s.status !== filter.status) return false;
+    if (filter.search) {
+      const q = filter.search.toLowerCase();
+      if (
+        !s.experiment_name.toLowerCase().includes(q) &&
+        !s.participant_pseudonym.toLowerCase().includes(q)
+      )
+        return false;
+    }
+    if (filter.startFrom && s.started_at < filter.startFrom) return false;
+    if (filter.startTo && s.started_at > filter.startTo + "T23:59:59")
+      return false;
+    return true;
+  });
+
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const paginated = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
 
   return (
     <div>
@@ -46,9 +73,20 @@ const SessionTable = () => {
           </tr>
         </thead>
         <tbody>
-          {paginated.map((session) => (
-            <SessionTableElement key={session.id} session={session} />
-          ))}
+          {paginated.length === 0 ? (
+            <tr>
+              <td
+                colSpan={6}
+                className="px-[20px] py-[32px] text-center text-[#5b6470] text-[14px]"
+              >
+                {t("noResults")}
+              </td>
+            </tr>
+          ) : (
+            paginated.map((session) => (
+              <SessionTableElement key={session.id} session={session} />
+            ))
+          )}
         </tbody>
       </table>
 
