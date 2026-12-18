@@ -28,7 +28,6 @@ const Sessions = () => {
   const btnRef = useRef<SVGSVGElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Kívülre kattintásra bezár
   useEffect(() => {
     if (!open) return;
     const handler = (e: MouseEvent) => {
@@ -55,7 +54,6 @@ const Sessions = () => {
     setApplied(defaultFilter);
   };
 
-  // Dropdown pozíciója az SVG alatt
   const getPos = () => {
     if (!btnRef.current) return { top: 0, right: 0 };
     const r = btnRef.current.getBoundingClientRect();
@@ -107,7 +105,6 @@ const Sessions = () => {
             style={{ top: pos.top, right: pos.right }}
             className="fixed z-50 w-[320px] bg-white border border-[#D9DDE3] rounded-[12px] shadow-lg p-[20px] flex flex-col gap-[16px]"
           >
-            {/* Keresés */}
             <div className="flex flex-col gap-[6px]">
               <label className="text-[13px] font-medium text-[#5B6470]">
                 {t("search")}
@@ -123,7 +120,6 @@ const Sessions = () => {
               />
             </div>
 
-            {/* Nyelv */}
             <div className="flex flex-col gap-[6px]">
               <label className="text-[13px] font-medium text-[#5B6470]">
                 {t("language")}
@@ -144,7 +140,6 @@ const Sessions = () => {
               </select>
             </div>
 
-            {/* Státusz */}
             <div className="flex flex-col gap-[6px]">
               <label className="text-[13px] font-medium text-[#5B6470]">
                 {t("status")}
@@ -165,7 +160,6 @@ const Sessions = () => {
               </select>
             </div>
 
-            {/* Kezdeti dátum */}
             <div className="flex flex-col gap-[6px]">
               <label className="text-[13px] font-medium text-[#5B6470]">
                 {t("startFrom")}
@@ -193,7 +187,6 @@ const Sessions = () => {
               />
             </div>
 
-            {/* Gombok */}
             <div className="flex gap-[8px] justify-end pt-[4px]">
               <button
                 onClick={handleReset}
