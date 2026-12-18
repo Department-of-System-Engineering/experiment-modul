@@ -4,10 +4,11 @@ import { getQuestionnaires } from "../../../context/questionnaire-api";
 import type { Questionnaire } from "../../../context/types";
 
 type Props = {
+  language: string;
   onAdd: (questionnaire: Questionnaire) => void;
 };
 
-const AddQuestionnaire = ({ onAdd }: Props) => {
+const AddQuestionnaire = ({ language, onAdd }: Props) => {
   const { t } = useLanguage();
   const [questionnaires, setQuestionnaires] = useState<Questionnaire[]>([]);
   const [selectedId, setSelectedId] = useState<string>("");
@@ -48,7 +49,7 @@ const AddQuestionnaire = ({ onAdd }: Props) => {
           ) : (
             questionnaires.map((q) => (
               <option key={q.id} value={q.id}>
-                {q.name["hu"] ?? q.name["en"] ?? q.id} ({q.id})
+                {q.name[language] ?? q.name["en"] ?? q.id}
               </option>
             ))
           )}

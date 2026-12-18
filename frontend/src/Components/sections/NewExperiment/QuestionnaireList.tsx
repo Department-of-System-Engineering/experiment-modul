@@ -9,6 +9,7 @@ type Props = {
 
 const QuestionnaireList = ({ selected, setSelected }: Props) => {
   const { t } = useLanguage();
+  const { language } = useLanguage();
 
   const handleOccasionChange = (
     index: number,
@@ -60,7 +61,7 @@ const QuestionnaireList = ({ selected, setSelected }: Props) => {
             onMoveUp={() => handleMoveUp(index)}
             onMoveDown={() => handleMoveDown(index)}
             onRemove={() => handleRemove(index)}
-            language="hu"
+            language={language}
           />
         ))
       )}

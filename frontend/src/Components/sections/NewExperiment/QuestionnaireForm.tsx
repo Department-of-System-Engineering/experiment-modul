@@ -12,6 +12,7 @@ type Props = {
 
 const QuestionnaireForm = ({ selected, setSelected, onAdd }: Props) => {
   const { t } = useLanguage();
+  const { language } = useLanguage();
 
   return (
     <section className="bg-[#FFFFFF] border-[1px] border-[solid] border-[#D9DDE3] rounded-[12px] p-[24px] flex flex-col gap-[20px]">
@@ -21,6 +22,7 @@ const QuestionnaireForm = ({ selected, setSelected, onAdd }: Props) => {
       </p>
       <QuestionnaireList selected={selected} setSelected={setSelected} />
       <AddQuestionnaire
+        language={language}
         onAdd={(q) => onAdd({ questionnaire: q, occasion: "pre" })}
       />
     </section>

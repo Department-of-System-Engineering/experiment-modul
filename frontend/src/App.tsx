@@ -17,7 +17,6 @@ function AppContent() {
   const path = useLocation().pathname;
   return (
     <>
-      {console.log(path)}
       {!path.startsWith("/session") && <Header />}
       <Routes>
         <Route path="/admin" element={<Admin />} />
